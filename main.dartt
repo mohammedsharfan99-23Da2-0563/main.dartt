@@ -1,0 +1,204 @@
+// 1. Class and Object
+class Person {
+  String name = "Arun";
+  int age = 20;
+
+  void showDetails() {
+    print("Person Name: $name, Age: $age");
+  }
+}
+
+// 2. Constructor Usage
+class Student {
+  String? name;
+  int? id;
+  String? course;
+
+  // Constructor
+  Student(this.name, this.id, this.course);
+
+  void display() {
+    print("Student: $name | ID: $id | Course: $course");
+  }
+}
+
+// 3. Default and Parameterized Constructors
+class Car {
+  String? brand;
+  int? year;
+
+  // Default Constructor
+  Car() {
+    brand = "Unknown";
+    year = 0;
+  }
+
+  // Parameterized Constructor (Named constructor used here for clarity)
+  Car.withDetails(this.brand, this.year);
+
+  void printCar() {
+    print("Car Brand: $brand, Year: $year");
+  }
+}
+
+// 4. Encapsulation (Getters and Setters)
+class BankAccount {
+  double _balance = 0.0; // Private variable
+
+  void deposit(double amount) {
+    _balance += amount;
+    print("Deposited: $amount. New Balance: $_balance");
+  }
+
+  void withdraw(double amount) {
+    if (amount <= _balance) {
+      _balance -= amount;
+      print("Withdrawn: $amount. Remaining: $_balance");
+    } else {
+      print("Insufficient funds!");
+    }
+  }
+
+  void checkBalance() {
+    print("Current Balance: $_balance");
+  }
+}
+
+// 5. Method Inside a Class
+class Rectangle {
+  double length;
+  double width;
+
+  Rectangle(this.length, this.width);
+
+  void findArea() {
+    print("Area: ${length * width}");
+  }
+
+  void findPerimeter() {
+    print("Perimeter: ${2 * (length + width)}");
+  }
+}
+
+// 6. Single Level Inheritance
+class Animal {
+  void eat() => print("This animal is eating.");
+}
+
+class Dog extends Animal {
+  void bark() => print("The dog is barking: Woof!");
+}
+
+// 7. Method Overriding
+class Shape {
+  void draw() => print("Drawing a generic shape.");
+}
+
+class Circle extends Shape {
+  @override
+  void draw() => print("Drawing a round Circle.");
+}
+
+class Square extends Shape {
+  @override
+  void draw() => print("Drawing a four-sided Square.");
+}
+
+// 8. Multilevel Inheritance
+class Vehicle {
+  void start() => print("Vehicle started.");
+}
+
+class AutoCar extends Vehicle {
+  void drive() => print("Car is driving.");
+}
+
+class ElectricCar extends AutoCar {
+  void charge() => print("Battery is charging...");
+}
+
+// 9. Abstract Class
+abstract class Employee {
+  void calculateSalary(); // Abstract method
+}
+
+class FullTimeEmployee extends Employee {
+  @override
+  void calculateSalary() => print("Full-time salary: 50,000");
+}
+
+class PartTimeEmployee extends Employee {
+  @override
+  void calculateSalary() => print("Part-time salary: 20,000");
+}
+
+// 10. Polymorphism Using List
+class SoundAnimal {
+  void sound() => print("Some generic sound");
+}
+
+class Cat extends SoundAnimal {
+  @override
+  void sound() => print("Cat says: Meow");
+}
+
+class Cow extends SoundAnimal {
+  @override
+  void sound() => print("Cow says: Moo");
+}
+
+class Sheep extends SoundAnimal {
+  @override
+  void sound() => print("Sheep says: Baa");
+}
+
+void main() {
+  print("--- Task 1 ---");
+  var p = Person();
+  p.showDetails();
+
+  print("\n--- Task 2 ---");
+  var s = Student("Vijay", 101, "Computer Science");
+  s.display();
+
+  print("\n--- Task 3 ---");
+  var myCar1 = Car(); // Default
+  var myCar2 = Car.withDetails("Toyota", 2022); // Parameterized
+  myCar1.printCar();
+  myCar2.printCar();
+
+  print("\n--- Task 4 ---");
+  var myBank = BankAccount();
+  myBank.deposit(500);
+  myBank.withdraw(200);
+
+  print("\n--- Task 5 ---");
+  var rect = Rectangle(10, 5);
+  rect.findArea();
+  rect.findPerimeter();
+
+  print("\n--- Task 6 ---");
+  var myDog = Dog();
+  myDog.eat();
+  myDog.bark();
+
+  print("\n--- Task 7 ---");
+  Circle().draw();
+  Square().draw();
+
+  print("\n--- Task 8 ---");
+  var myEV = ElectricCar();
+  myEV.start();
+  myEV.drive();
+  myEV.charge();
+
+  print("\n--- Task 9 ---");
+  FullTimeEmployee().calculateSalary();
+  PartTimeEmployee().calculateSalary();
+
+  print("\n--- Task 10 ---");
+  List<SoundAnimal> farm = [Cat(), Cow(), Sheep()];
+  for (var animal in farm) {
+    animal.sound();
+  }
+}
